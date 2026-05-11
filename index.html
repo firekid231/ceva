@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<!-- kit-starter / index.html — site eveniment, referinta BEST Iasi.
+     Citeste cu Open in Live Server. Cauta comentariile (// si /* */) cand
+     vrei sa intelegi DE CE, nu doar CE. -->
+<html lang="ro">
+<!-- lang="ro" pe <html> obligatoriu: cititoarele citesc corect + SEO localizat -->
+<head>
+
+  <!-- === Meta tags obligatorii (3 minimale) === -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Fara viewport, mobilul afiseaza ca desktop (zoom necesar). -->
+  <title>BEST Web Workshop 2026 - Iasi, 11 mai</title>
+  <!-- 50-60 caractere. Specific. Apare in tab + rezultate Google. -->
+
+
+  <!-- === SEO === -->
+  <meta name="description" content="Workshop gratuit de 2 ore pentru studenti: HTML, CSS, JavaScript, deploy si SEO. Luni 11 mai 2026, TUIASI, Iasi.">
+  <!-- 150-160 caractere. Apare sub title in Google. NU spam de cuvinte cheie. -->
+
+
+  <!-- === Open Graph (link preview pe WhatsApp / Discord / FB / LinkedIn) === -->
+  <meta property="og:type" content="event">
+  <!-- og:type: website | article | event | video | book | profile -->
+  <meta property="og:title" content="BEST Web Workshop 2026 - Iasi, 11 mai">
+  <meta property="og:description" content="Workshop gratuit de 2 ore: HTML, CSS, JS, deploy, SEO. Pentru studenti.">
+  <meta property="og:image" content="https://picsum.photos/1200/630?random=event-cover">
+  <!-- og:image: URL ABSOLUT, 1200x630 optim (1.91:1) -->
+  <meta property="og:url" content="https://best-iasi-workshop.github.io/">
+  <meta property="og:locale" content="ro_RO">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- canonical: URL "oficial" — previne penalizare pentru continut duplicat -->
+  <link rel="canonical" href="https://best-iasi-workshop.github.io/">
+
+
+  <!-- === Favicon inline SVG (zero request extra) === -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ctext y='14' font-size='14'%3E%3C%2Ftext%3E%3C%2Fsvg%3E" type="image/svg+xml">
+
+
+  <!-- === Performanta: preconnect la fonturi (-100..300ms LCP) === -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" rel="stylesheet">
+  <!-- display=swap = arata fallback imediat, schimba cand fontul e gata (evita FOIT) -->
+
+
+  <!-- === CSS extern + JS cu defer === -->
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+  <!-- defer: descarca in paralel cu HTML, executa DUPA parsing.
+       async = pentru analytics (executa cand vrea). Fara nimic = blocheaza. -->
+
+
+  <!-- === Date structurate Schema.org Event (rich snippets in Google) === -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Event",
+    "name": "BEST Iasi Web Workshop 2026",
+    "description": "Workshop gratuit de 2 ore: HTML, CSS, JavaScript, deploy, SEO. Pentru studenti.",
+    "startDate": "2026-05-11T22:00:00+03:00",
+    "endDate": "2026-05-12T00:00:00+03:00",
+    "eventStatus": "https://schema.org/EventScheduled",
+    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+    "location": {
+      "@type": "Place",
+      "name": "TUIASI - Sediu BEST Iasi",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Bd. Profesor Dimitrie Mangeron 67",
+        "addressLocality": "Iasi",
+        "postalCode": "700050",
+        "addressCountry": "RO"
+      }
+    },
+    "organizer": {
+      "@type": "Organization",
+      "name": "BEST Iasi",
+      "url": "https://bestis.ro"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "RON",
+      "availability": "https://schema.org/InStock",
+      "url": "https://best-iasi-workshop.github.io/#inscriere"
+    }
+  }
+  </script>
+</head>
+
+<body>
+
+  <!-- === HEADER (landmark semantic, cu hamburger pentru mobil) === -->
+  <header style="display:fixed !important">
+    <a class="logo" href="#">BEST Workshop</a>
+
+    <!-- <button> NU <div>! a11y: focusabil, Enter merge, anuntat ca buton.
+         aria-expanded: JS-ul il actualizeaza la fiecare click. -->
+    <button class="nav-toggle" aria-label="Deschide meniul" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+
+    <!-- aria-label distinge cele 2 <nav> de pe pagina (asta + footer) -->
+    <nav class="nav" id="nav" aria-label="Navigare principala">
+      <div><a href="#despre">Despre</a></div>
+      <a href="#speakeri">Speakeri</a>
+      <a href="#galerie">Galerie</a>
+      <a href="#program">Program</a>
+      <a href="#bilete">Bilete</a>
+      <a href="#inscriere">Inscriere</a>
+    </nav>
+  </header>
+
+
+  <main>
+    <!-- UN SINGUR <main> per pagina. Continutul unic (fara header/footer global). -->
+
+
+    <!-- === HERO === -->
+    <section class="hero">
+      <p class="eyebrow">11 MAI 2026 · IASI</p>
+      <h1>BEST Web Workshop 2026</h1>
+      <!-- UN SINGUR <h1> per pagina (convention a11y + SEO) -->
+      <p class="tagline">De la zero la site live in 2 ore. Workshop gratuit pentru studenti.</p>
+      <a href="#inscriere" class="cta">Inscrie-te gratuit</a>
+    </section>
+
+
+    <!-- === COUNTDOWN (JS actualizeaza la fiecare secunda) === -->
+    <section id="countdown" class="reveal">
+      <h2>Evenimentul se termina in</h2>
+      
+      <!-- aria-live="polite" = cititorul anunta cand valoarea se schimba,
+           dar nu intrerupe alta vorbire in curs. -->
+      <div class="countdown-grid" id="countdown-timer" aria-live="polite">
+        <div class="countdown-unit"><span class="countdown-value" id="cd-days">--</span><span class="countdown-label">zile</span></div>
+        <div class="countdown-unit"><span class="countdown-value" id="cd-hours">--</span><span class="countdown-label">ore</span></div>
+        <div class="countdown-unit"><span class="countdown-value" id="cd-minutes">--</span><span class="countdown-label">minute</span></div>
+        <div class="countdown-unit"><span class="countdown-value" id="cd-seconds">--</span><span class="countdown-label">secunde</span></div>
+      </div>
+
+      <!-- <time datetime="..."> = data parsabila de masini.
+           datetime in format ISO 8601, textul vizibil in format om. -->
+      <p>Luni, <time datetime="2026-05-11T22:00">11 mai 2026, ora 22:00</time></p>
+
+    </section>
+
+
+    <!-- === DESPRE === -->
+    <section id="despre" class="reveal">
+      <h2>Despre workshop</h2>
+      <p>Doua ore in care construim impreuna un site real, de la zero la deploy pe internet.
+        Sase faze: <strong>HTML</strong> (structura), <strong>CSS</strong> (aspect),
+        <strong>JavaScript</strong> (comportament), <strong>Deploy</strong> (Git + GitHub Pages),
+        <strong>SEO</strong> (Open Graph + Schema.org) si <strong>Lighthouse</strong> (audit profesional).</p>
+      <!-- <strong> = importanta semantica. Pentru bold pur vizual: CSS font-weight -->
+      <p>Pentru cine? Studenti la informatica, AC, sau orice facultate. Nu cere cunostinte
+        prealabile. Tot ce iti trebuie: un laptop si un cont Google.</p>
+    </section>
+
+
+    <!-- === SPEAKERI (carduri cu <article>) === -->
+    <section id="speakeri" class="reveal">
+      <h2>Cine vorbeste</h2>
+
+      <!-- <article> NU <div>: cardul are sens si rupt din pagina (e auto-suficient).
+           Test: "ar avea sens daca il pui pe alt site?" DA -> article. NU -> section. -->
+      <div class="cards">
+        <article class="card speaker">
+          <!-- <img> complet: alt + width/height (previne CLS) + loading="lazy" (sub fold).
+               loading="lazy" NU pe hero (intarzie LCP). -->
+          <img src="https://picsum.photos/300/300?random=10" alt="Portret zambind in fata unui laptop" width="300" height="300" loading="lazy">
+          <h3>Ana Popescu</h3>
+          <p class="role">Frontend Engineer @ TechCorp</p>
+          <p>Sustine partea de HTML si CSS. 8 ani in industrie.</p>
+        </article>
+
+        <article class="card speaker">
+          <img src="https://picsum.photos/300/300?random=11" alt="Portret cu fundal de cod scris pe ecran" width="300" height="300" loading="lazy">
+          <h3>Mihai Ionescu</h3>
+          <p class="role">Full-stack Developer @ Startup XYZ</p>
+          <p>Sustine partea de JavaScript si deploy. Open source contributor.</p>
+        </article>
+
+        <article class="card speaker">
+          <img src="https://picsum.photos/300/300?random=12" alt="Portret cu fundal de carti tehnice" width="300" height="300" loading="lazy">
+          <h3>Elena Stoica</h3>
+          <p class="role">Performance Engineer @ Big Tech</p>
+          <p>Sustine partea de SEO si Lighthouse. Fost Google PageSpeed team.</p>
+        </article>
+      </div>
+    </section>
+
+
+    <!-- === GALERIE 3D (CSS pur, zero JS) ===
+         --n = numar total carduri. --i = index per card.
+         CSS calculeaza pozitia circulara cu rotateY + translateZ + tan(). -->
+    <section id="galerie" class="reveal">
+      <h2>Editii anterioare</h2>
+
+      <div class="scene">
+        <div class="a3d" style="--n: 12">
+          <img class="gallery-img" src="https://images.unsplash.com/photo-1540968221243-29f5d70540bf?w=280" style="--i: 0"  alt="Workshop scena 1">
+          <img class="gallery-img" src="https://images.unsplash.com/photo-1596135187959-562c650d98bc?w=280" style="--i: 1"  alt="Workshop scena 2">
+          <img class="gallery-img" src="https://images.unsplash.com/photo-1628944682084-831f35256163?w=280" style="--i: 2"  alt="Workshop scena 3">
+          <img class="gallery-img" src="https://images.unsplash.com/photo-1590013330451-3946e83e0392?w=280" style="--i: 3"  alt="Workshop scena 4">
+          <img class="gallery-img" src="https://images.unsplash.com/photo-1590421959604-741d0eec0a2e?w=280" style="--i: 4"  alt="Workshop scena 5">
+          <img class="gallery-img" src="https://images.unsplash.com/photo-1572613000712-eadc57acbecd?w=280" style="--i: 5"  alt="Workshop scena 6">
+          <img class="gallery-img" src="https://images.unsplash.com/photo-1570097192570-4b49a6736f9f?w=280" style="--i: 6"  alt="Workshop scena 7">
+          <img class="gallery-img" src="https://images.unsplash.com/photo-1620789550663-2b10e0080354?w=280" style="--i: 7"  alt="Workshop scena 8">
+          <img class="gallery-img" src="https://images.unsplash.com/photo-1617775623669-20bff4ffaa5c?w=280" style="--i: 8"  alt="Workshop scena 9">
+          <img class="gallery-img" src="https://images.unsplash.com/photo-1548600916-dc8492f8e845?w=280"    style="--i: 9"  alt="Workshop scena 10">
+          <img class="gallery-img" src="https://images.unsplash.com/photo-1573824969595-a76d4365a2e6?w=280" style="--i: 10" alt="Workshop scena 11">
+          <img class="gallery-img" src="https://images.unsplash.com/photo-1633936929709-59991b5fdd72?w=280" style="--i: 11" alt="Workshop scena 12">
+        </div>
+      </div>
+    </section>
+
+
+    <!-- === PROGRAM (agenda cu <ol> ordered list + <time>) === -->
+    <section id="program" class="reveal">
+      <h2>Programul zilei</h2>
+      <ol class="schedule">
+        <!-- <ol> = ordered (ordinea conteaza). Pentru lista nealfabetica: <ul>. -->
+        <li>
+          <time datetime="2026-05-11T22:00">22:00</time>
+          <div>
+            <h3>HTML <small>(30 min)</small></h3>
+            <p>Structura. Semantica. Accesibilitate.</p>
+          </div>
+        </li>
+        <li>
+          <time datetime="2026-05-11T22:30">22:30</time>
+          <div>
+            <h3>CSS <small>(30 min)</small></h3>
+            <p>Stilizare. Layout. Animatii. Responsivitate.</p>
+          </div>
+        </li>
+        <li>
+          <time datetime="2026-05-11T23:00">23:00</time>
+          <div>
+            <h3>JavaScript <small>(30 min)</small></h3>
+            <p>Pattern-cheie. DOM. Scroll reveal.</p>
+          </div>
+        </li>
+        <li>
+          <time datetime="2026-05-11T23:30">23:30</time>
+          <div>
+            <h3>Deploy <small>(10 min)</small></h3>
+            <p>Versionare git. GitHub Pages.</p>
+          </div>
+        </li>
+        <li>
+          <time datetime="2026-05-11T23:40">23:40</time>
+          <div>
+            <h3>SEO <small>(10 min)</small></h3>
+            <p>Open Graph. Schema.org. robots.txt.</p>
+          </div>
+        </li>
+        <li>
+          <time datetime="2026-05-11T23:50">23:50</time>
+          <div>
+            <h3>Lighthouse <small>(10 min)</small></h3>
+            <p>Audit. Core Web Vitals. Optimizari.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+
+    <!-- === LOCATIE (cu <address> semantic + harta) === -->
+    <section id="locatie" class="reveal">
+      <h2>Unde ne vedem</h2>
+
+      <!-- <address> = pentru contact REAL al evenimentului (email/adresa fizica).
+           NU pentru orice adresa generica (aia ar fi <p>). -->
+      <address>
+        <strong>Sediu BEST Iasi</strong> - TUIASI<br>
+        Bd. Profesor Dimitrie Mangeron 67<br>
+        Iasi, 700050<br>
+        <a href="mailto:contact@bestis.ro">contact@bestis.ro</a>
+      </address>
+
+      <!-- title pe iframe = OBLIGATORIU pentru a11y -->
+      <iframe class="map"
+              title="Harta Sediu BEST Iasi - TUIASI"
+              src="https://maps.google.com/maps?q=BEST+Iasi+TUIASI+Bd.+Prof.+Dimitrie+Mangeron+67&t=&z=16&ie=UTF8&iwloc=&output=embed"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+
+      <!-- Short link-urile maps.app.goo.gl NU se pot embeda direct (X-Frame-Options) -->
+      <p class="map-link">
+        <a href="https://maps.app.goo.gl/mWjBV2T3SysrWMbM8" target="_blank" rel="noopener noreferrer">
+          Deschide locatia exacta in Google Maps &rarr;
+        </a>
+      </p>
+    </section>
+
+
+    <!-- === BILETE (pricing cards) === -->
+    <section id="bilete" class="reveal">
+      <h2>Pachete</h2>
+
+      <div class="cards pricing">
+        <article class="card price-card">
+          <h3>Baby</h3>
+          <p class="price"><strong>0</strong> RON</p>
+          <ul>
+            <li>Inveti tot ce nu stiai</li>
+            <li>Faci cunostinte noi</li>
+            <li>Te socheaza cat de mult exista</li>
+            <li>Primesti un sticker</li>
+          </ul>
+          <a href="#inscriere" class="cta">Inscrie-te</a>
+        </article>
+
+        <article class="card price-card highlight">
+          <h3>Membru</h3>
+          <p class="price"><strong>0</strong> RON <small>+ ajutor</small></p>
+          <ul>
+            <li>Tot ce e la Baby</li>
+            <li>Ajuti cu setup-ul si Q&amp;A</li>
+            <li>Te lauzi ca esti voluntar</li>
+            <li>Acces nelimitat la pizza</li>
+          </ul>
+          <a href="#inscriere" class="cta">Inscrie-te</a>
+        </article>
+
+        <article class="card price-card">
+          <h3>Alumn</h3>
+          <p class="price"><strong>1</strong> bere</p>
+          <ul>
+            <li>Predai partea ta favorita</li>
+            <li>Povesti vechi pe care nu le crede nimeni</li>
+            <li>Rolul oficial de „pe vremea mea&hellip;"</li>
+            <li>Rade de bug-urile baby-lor</li>
+          </ul>
+          <a href="#inscriere" class="cta">Inscrie-te</a>
+        </article>
+      </div>
+    </section>
+
+
+    <!-- === FAQ (<details>/<summary> = accordeon NATIV fara JS) === -->
+    <section id="faq" class="reveal">
+      <h2>Intrebari frecvente</h2>
+
+      <details>
+        <summary>Trebuie sa stiu sa programez ca sa vin?</summary>
+        <p>Nu. Workshop-ul incepe de la zero. Singurul lucru de adus: laptop si un cont Google.</p>
+      </details>
+
+      <details>
+        <summary>Cat costa pentru studenti?</summary>
+        <p>Gratuit. Studentii BEST primesc si acces la sesiunea Q&amp;A privata.</p>
+      </details>
+
+      <details>
+        <summary>Primesc certificat?</summary>
+        <p>Da. Certificat digital (PDF) cu numele tau, valabil pentru CV / LinkedIn.</p>
+      </details>
+
+      <details>
+        <summary>Pot veni cu prietenii?</summary>
+        <p>Absolut. Fiecare se inscrie separat. Trimite link-ul la cine crezi ca i-ar placea.</p>
+      </details>
+    </section>
+
+
+    <!-- === INSCRIERE (form accesibil) === -->
+    <section id="inscriere" class="reveal">
+      <h2>Inscrie-te</h2>
+
+      <form id="register-form" novalidate>
+        <!-- novalidate = dezactiveaza validarea nativa pentru a face-o noi in JS.
+             Omite-l daca vrei browser-ul sa valideze automat required + type. -->
+
+        <!-- Pattern accesibil: <label for="X"> + <input id="X">
+             - Click pe label focuseaza input-ul.
+             - NICIODATA placeholder ca label (dispare la tastare, contrast scazut). -->
+        <label for="nume">Nume complet</label>
+        <input type="text" id="nume" name="nume" required autocomplete="name">
+
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" required autocomplete="email">
+        <!-- type="email": valideaza @ + pe mobil afiseaza tastatura cu @ -->
+
+        <label for="facultate">Facultate</label>
+        <input type="text" id="facultate" name="facultate" required>
+
+        <label for="bilete-tip">Pachet</label>
+        <select id="bilete-tip" name="bilete-tip" required>
+          <option value="">-- Alege --</option>
+          <option value="baby">Baby (gratuit, vii sa inveti)</option>
+          <option value="membru">Membru (gratuit, dai si o mana de ajutor)</option>
+          <option value="alumn">Alumn (1 bere, predai)</option>
+        </select>
+
+        <label for="mesaj">Mesaj (optional)</label>
+        <textarea id="mesaj" name="mesaj" rows="3"></textarea>
+
+        <!-- Pattern alternativ: label INFASOARA input-ul (fara for/id necesar) -->
+        <label class="checkbox-label">
+          <input type="checkbox" name="gdpr" required>
+          Sunt de acord cu prelucrarea datelor pentru aceasta inscriere.
+        </label>
+
+        <button type="submit">Trimite inscrierea</button>
+      </form>
+    </section>
+
+
+    <!-- === DIALOG modal nativ HTML5 ===
+         showModal() = blocant cu backdrop + focus trap + Escape pentru inchidere.
+         show() = non-blocant (fara backdrop). -->
+    <dialog id="success-dialog" aria-labelledby="dialog-title">
+      <h2 id="dialog-title">Inscriere completa!</h2>
+      <p id="dialog-message">Mesajul tau va fi adaugat dinamic.</p>
+      <!-- autofocus = focus initial pe buton la deschidere (a11y) -->
+      <button type="button" id="dialog-close" autofocus>OK</button>
+    </dialog>
+
+  </main>
+
+
+  <!-- === FOOTER === -->
+  <footer>
+    <!-- <small> = informatie secundara (legal/copyright), nu doar "text mic" -->
+    <small>&copy; 2026 BEST Iasi. Toate drepturile rezervate.</small>
+
+    <nav aria-label="Linkuri sociale">
+      <!-- rel="noopener noreferrer" pe link-uri externe (target=_blank):
+           noopener = previne tabnabbing prin window.opener
+           noreferrer = ascunde URL-ul sursa de site-ul tinta -->
+      <a href="https://github.com/bestis" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://www.linkedin.com/company/bestis" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="https://www.instagram.com/best.iasi" target="_blank" rel="noopener noreferrer">Instagram</a>
+      <a href="mailto:contact@bestis.ro">Email</a>
+    </nav>
+  </footer>
+
+</body>
+</html>
